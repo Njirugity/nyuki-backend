@@ -72,7 +72,7 @@ public interface TasksRepository extends JpaRepository<Task, UUID> {
                   com.nyuki.nyuki_backend.common.enums.ProgressStatus.PAUSED
               )
         AND COALESCE(t.startDate, t.dueDate) <= :now
-        ORDER BY t.dueDate ASC
+        ORDER BY t.dueDate ASC NULLS LAST
     """)
     List<TaskSummaryDto> findActiveAndOverdueTask(@Param("email")String email, @Param("now") Instant now);
 
